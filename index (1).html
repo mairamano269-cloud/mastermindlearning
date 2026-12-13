@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mastermind Learning – Learn Anything, Anytime</title>
+<meta name="claude:search" content="A bilingual (English and Urdu) website for a sample online education academy, with course listings, an about section, contact details and a built-in AI study-helper chatbot. Clean, friendly design with a green and warm-yellow palette, light and dark mode. Resembles an online tutoring or coaching centre landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbfaf6;--surface:#fff;--ink:#17261f;--muted:#5b6b63;--brand:#0f7a55;--brand-ink:#fff;--accent:#f4b942;--line:#e4e8e2;--soft:#e8f4ee}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1713;--surface:#17221c;--ink:#eef4f0;--muted:#a3b3aa;--brand:#3fcf9a;--brand-ink:#06261a;--accent:#f4b942;--line:#263830;--soft:#1b2d25}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Poppins,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+body[dir=rtl],[dir=rtl] body{font-family:"Noto Naskh Arabic",Poppins,serif;line-height:1.9}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+.logo{font-weight:700;font-size:1.2rem;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo i{width:30px;height:30px;border-radius:9px;background:var(--brand);display:inline-block;position:relative}
+.logo i::after{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--accent)}
+nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--muted);font-size:.95rem}
+nav a:hover{color:var(--ink)}
+.lang{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer;font:inherit;font-size:.9rem}
+@media(max-width:640px){nav a.hide-sm{display:none}}
+</style>
+<header><div class="wrap nav">
+  <a class="logo" href="#top"><i></i><span data-i18n="brand">Mastermind Learning</span></a>
+  <nav>
+    <a class="hide-sm" href="#courses" data-i18n="nav_courses">Courses</a>
+    <a class="hide-sm" href="#why" data-i18n="nav_why">Why us</a>
+    <a class="hide-sm" href="#contact" data-i18n="nav_contact">Contact</a>
+    <button class="lang" id="langBtn" type="button">اردو</button>
+  </nav>
+</div></header>
+
+<style>
+.hero{padding:64px 0 48px}
+.hero .grid{display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center}
+.tag{display:inline-block;background:var(--soft);color:var(--brand);padding:4px 14px;border-radius:999px;font-size:.85rem;font-weight:600}
+h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;margin:16px 0}
+[dir=rtl] h1{line-height:1.5}
+.hero p{color:var(--muted);font-size:1.05rem;max-width:520px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-block;padding:12px 24px;border-radius:12px;font:inherit;font-weight:600;text-decoration:none;border:2px solid var(--brand);cursor:pointer}
+.btn.primary{background:var(--brand);color:var(--brand-ink)}
+.btn.ghost{background:transparent;color:var(--brand)}
+.card-art{background:var(--soft);border-radius:24px;padding:28px;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.stat{background:var(--surface);border-radius:16px;padding:18px;text-align:center;border:1px solid var(--line)}
+.stat b{display:block;font-size:1.7rem;color:var(--brand)}
+.stat span{font-size:.85rem;color:var(--muted)}
+@media(max-width:760px){.hero .grid{grid-template-columns:1fr}}
+</style>
+<section class="hero" id="top"><div class="wrap grid">
+  <div>
+    <span class="tag" data-i18n="tag">Online learning for everyone</span>
+    <h1 data-i18n="h1">Seekhein apni raftaar se, kahin se bhi.</h1>
+    <p data-i18n="hero_p">Learn at your own pace with friendly teachers, clear lessons and an AI study helper that answers your questions any time, in English or Urdu.</p>
+    <div class="btns">
+      <a class="btn primary" href="#courses" data-i18n="cta1">Explore courses</a>
+      <button class="btn ghost" type="button" id="openChat" data-i18n="cta2">Ask the study helper</button>
+    </div>
+  </div>
+  <div class="card-art" aria-hidden="true">
+    <div class="stat"><b>4</b><span data-i18n="s1">Subjects</span></div>
+    <div class="stat"><b>1:1</b><span data-i18n="s2">Doubt sessions</span></div>
+    <div class="stat"><b>24/7</b><span data-i18n="s3">AI helper</span></div>
+    <div class="stat"><b>2</b><span data-i18n="s4">Languages</span></div>
+  </div>
+</div></section>
+
+<style>
+section.block{padding:56px 0}
+h2{font-size:clamp(1.5rem,3.5vw,2rem);margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 28px}
+.courses{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.course{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;transition:transform .2s,box-shadow .2s}
+.course:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.08)}
+.ico{width:44px;height:44px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:1.4rem;margin-bottom:12px}
+.course h3{margin:0 0 6px;font-size:1.1rem}
+.course p{margin:0;color:var(--muted);font-size:.93rem}
+.lvl{display:inline-block;margin-top:12px;font-size:.78rem;background:var(--accent);color:#3b2a00;padding:2px 10px;border-radius:999px;font-weight:600}
+</style>
+<section class="block" id="courses"><div class="wrap">
+  <h2 data-i18n="c_title">Our courses</h2>
+  <p class="sub" data-i18n="c_sub">Sample courses – replace with your own.</p>
+  <div class="courses">
+    <article class="course"><div class="ico">📖</div><h3 data-i18n="c1">Basic English</h3><p data-i18n="c1d">Alphabet, vocabulary, simple grammar and everyday speaking.</p><span class="lvl" data-i18n="l1">Beginners</span></article>
+    <article class="course"><div class="ico">💻</div><h3 data-i18n="c2">Computer Basics</h3><p data-i18n="c2d">Typing, MS Office, internet and staying safe online.</p><span class="lvl" data-i18n="l1">Beginners</span></article>
+    <article class="course"><div class="ico">⌨️</div><h3 data-i18n="c3">Programming</h3><p data-i18n="c3d">Learn to code step by step, starting with Python and web basics.</p><span class="lvl" data-i18n="l2">Beginner to intermediate</span></article>
+    <article class="course"><div class="ico">🤖</div><h3 data-i18n="c4">AI Chat Helper</h3><p data-i18n="c4d">Learn to use AI chatbots smartly for study, writing and projects.</p><span class="lvl" data-i18n="l1">Beginners</span></article>
+  </div>
+</div></section>
+
+<style>
+.why{background:var(--soft)}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.feat div{background:var(--surface);border-radius:16px;padding:20px;border:1px solid var(--line)}
+.feat h3{margin:0 0 6px;font-size:1.05rem}
+.feat p{margin:0;color:var(--muted);font-size:.93rem}
+</style>
+<section class="block why" id="why"><div class="wrap">
+  <h2 data-i18n="w_title">Why learn with us</h2>
+  <p class="sub" data-i18n="w_sub">Simple, supportive and flexible.</p>
+  <div class="feat">
+    <div><h3 data-i18n="w1">Friendly teachers</h3><p data-i18n="w1d">Small groups and patient explanations.</p></div>
+    <div><h3 data-i18n="w2">Learn in two languages</h3><p data-i18n="w2d">Lessons and help in both Urdu and English.</p></div>
+    <div><h3 data-i18n="w3">AI study helper</h3><p data-i18n="w3d">Stuck at night? Ask the chatbot and get a clear explanation.</p></div>
+    <div><h3 data-i18n="w4">Flexible timings</h3><p data-i18n="w4d">Morning, evening and weekend batches.</p></div>
+  </div>
+</div></section>
+
+<style>
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px}
+.box h3{margin-top:0}
+.box p{margin:6px 0;color:var(--muted)}
+input,textarea{width:100%;font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:10px}
+.ok{color:var(--brand);font-weight:600;min-height:1.4em}
+@media(max-width:760px){.contact{grid-template-columns:1fr}}
+footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;text-align:center}
+</style>
+<section class="block" id="contact"><div class="wrap">
+  <h2 data-i18n="k_title">Get in touch</h2>
+  <p class="sub" data-i18n="k_sub">Sample details – replace with your real ones.</p>
+  <div class="contact">
+    <div class="box">
+      <h3 data-i18n="k_info">Contact info</h3>
+      <p>📍 <span data-i18n="k_addr">Your city, Pakistan</span></p>
+      <p>✉️ mairamano269@gmail.com</p>
+      <p>📞 0325-1013166</p>
+      <p>🕘 <span data-i18n="k_hours">Mon–Sat, 9am – 7pm</span></p>
+    </div>
+    <form class="box" id="form">
+      <h3 data-i18n="k_form">Send a message</h3>
+      <input id="fn" required data-i18n-ph="ph_name" placeholder="Your name">
+      <input id="fe" type="email" required data-i18n-ph="ph_mail" placeholder="Your email">
+      <textarea id="fm" rows="3" required data-i18n-ph="ph_msg" placeholder="How can we help?"></textarea>
+      <button class="btn primary" type="submit" data-i18n="k_send">Send</button>
+      <div class="ok" id="ok" role="status"></div>
+    </form>
+  </div>
+</div></section>
+<footer><div class="wrap">© 2026 <span data-i18n="brand">Mastermind Learning</span> · <span data-i18n="demo">Lahore, Pakistan</span></div></footer>
+
+<style>
+#fab{position:fixed;bottom:20px;inset-inline-end:20px;z-index:40;width:58px;height:58px;border-radius:50%;border:none;background:var(--brand);color:var(--brand-ink);font-size:1.6rem;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#chat{position:fixed;bottom:90px;inset-inline-end:20px;z-index:40;width:min(380px,calc(100vw - 24px));height:min(540px,calc(100vh - 120px));background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:0 16px 48px rgba(0,0,0,.28);display:none;flex-direction:column;overflow:hidden}
+#chat.open{display:flex}
+.ch{background:var(--brand);color:var(--brand-ink);padding:14px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:600}
+.ch button{background:none;border:none;color:inherit;font-size:1.2rem;cursor:pointer}
+#msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:85%;padding:10px 14px;border-radius:16px;font-size:.93rem;white-space:pre-wrap;word-wrap:break-word}
+.m.bot{background:var(--soft);align-self:flex-start;border-end-start-radius:4px}
+.m.me{background:var(--brand);color:var(--brand-ink);align-self:flex-end;border-end-end-radius:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 8px}
+.chips button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:4px 12px;font:inherit;font-size:.8rem;cursor:pointer}
+.cf{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+.cf input{margin:0;flex:1}
+.cf button{border:none;background:var(--brand);color:var(--brand-ink);border-radius:10px;padding:0 16px;font:inherit;font-weight:600;cursor:pointer}
+.cf button:disabled{opacity:.5}
+</style>
+<button id="fab" type="button" aria-label="Chat">💬</button>
+<div id="chat" role="dialog" aria-label="Study helper">
+  <div class="ch"><span data-i18n="bot_name">Study Helper</span><button type="button" id="closeChat" aria-label="Close">✕</button></div>
+  <div id="msgs" aria-live="polite"></div>
+  <div class="chips" id="chips"></div>
+  <form class="cf" id="cf">
+    <input id="ci" autocomplete="off" data-i18n-ph="ph_chat" placeholder="Type your question…">
+    <button type="submit" id="cs" data-i18n="send">Send</button>
+  </form>
+</div>
+
+<script id="faq">
+/* Built-in FAQ chatbot: no key, no account, no cost. Edit the answers below to change what it says. */
+var FAQ=[
+ {w:1,k:["hi","hello","hey","salam","salaam","assalam","aoa","سلام","السلام","ہیلو"],
+  en:"Hello! Ask me about our courses, fees, timings or how to join.",
+  ro:"Assalam o Alaikum! Courses, fees, timings ya admission ke baare mein poochhiye.",
+  ur:"السلام علیکم! ہمارے کورسز، فیس، اوقات یا داخلے کے بارے میں پوچھیں۔"},
+ {k:["course","courses","subject","subjects","kurs","what do you teach","what do you offer","کورس","کورسز","مضامین","پڑھاتے","پڑھاتی","parhate","parhati","sikhate","sikhati"],
+  en:"We offer 4 beginner-friendly courses: Basic English, Computer Basics, Programming (Python and web basics) and AI Chat Helper. Ask about any of them for details.",
+  ro:"Hamare 4 courses hain: Basic English, Computer Basics, Programming (Python aur web ki buniyad) aur AI Chat Helper. Kisi bhi course ke baare mein poochh sakte hain.",
+  ur:"ہمارے چار کورسز ہیں: بنیادی انگریزی، کمپیوٹر کی بنیادی باتیں، پروگرامنگ (پائتھن اور ویب کی بنیاد) اور اے آئی چیٹ ہیلپر۔ کسی بھی کورس کے بارے میں مزید پوچھیں۔"},
+ {k:["english","grammar","speaking","vocabulary","angrezi","انگریزی","گرامر"],
+  en:"Basic English covers the alphabet, vocabulary, simple grammar and everyday speaking. It is for beginners.",
+  ro:"Basic English mein alphabet, vocabulary, aasan grammar aur roz marra ki bol chaal sikhayi jati hai. Ye beginners ke liye hai.",
+  ur:"بنیادی انگریزی میں حروفِ تہجی، الفاظ، آسان گرامر اور روزمرہ بول چال سکھائی جاتی ہے۔ یہ ابتدائی طلبہ کے لیے ہے۔"},
+ {k:["computer","typing","ms office","office","word","excel","internet","کمپیوٹر","ٹائپنگ","انٹرنیٹ"],
+  en:"Computer Basics covers typing, MS Office, using the internet and staying safe online.",
+  ro:"Computer Basics mein typing, MS Office, internet ka istemal aur online hifazat sikhayi jati hai.",
+  ur:"کمپیوٹر کی بنیادی باتوں میں ٹائپنگ، ایم ایس آفس، انٹرنیٹ کا استعمال اور آن لائن حفاظت سکھائی جاتی ہے۔"},
+ {k:["programming","programing","coding","code","python","web","html","javascript","پروگرامنگ","کوڈنگ","پائتھن","پایتھون"],
+  en:"Programming is taught step by step: Python and web basics. Beginners are welcome. Contact us for batch details.",
+  ro:"Programming qadam ba qadam sikhayi jati hai: Python aur web ki buniyad. Beginners ka swagat hai. Batch ki tafseel ke liye rabta karein.",
+  ur:"پروگرامنگ قدم بہ قدم سکھائی جاتی ہے: پائتھن اور ویب کی بنیاد۔ ابتدائی طلبہ خوش آمدید ہیں۔ بیچ کی تفصیل کے لیے رابطہ کریں۔"},
+ {k:["ai","chatbot","chat helper","chatgpt","gemini","claude","artificial","اے آئی","چیٹ"],
+  en:"AI Chat Helper teaches you to use AI chatbots smartly for study, writing and projects.",
+  ro:"AI Chat Helper mein sikhaya jata hai ke study, likhai aur projects ke liye AI chatbots ko samajhdari se kaise istemal karein.",
+  ur:"اے آئی چیٹ ہیلپر میں پڑھائی، تحریر اور پراجیکٹس کے لیے اے آئی چیٹ بوٹس کو سمجھداری سے استعمال کرنا سکھایا جاتا ہے۔"},
+ {k:["fee","fees","price","prices","cost","charges","paisa","paise","rupees","kitne","kitni","kitna","فیس","قیمت","پیسے","کتنی","کتنے"],
+  en:"For fee details, please contact us: mairamano269@gmail.com or 0325-1013166.",
+  ro:"Fees ki tafseel ke liye rabta karein: mairamano269@gmail.com ya 0325-1013166.",
+  ur:"فیس کی تفصیل کے لیے رابطہ کریں: mairamano269@gmail.com یا 0325-1013166۔"},
+ {k:["timing","timings","time","schedule","hours","open","batch","batches","waqt","kab","اوقات","وقت","بیچ"],
+  en:"We are available Monday to Saturday, 9am to 7pm. Contact us for exact batch timings.",
+  ro:"Hum Monday se Saturday, subah 9 se shaam 7 baje tak available hain. Batch ke sahi waqt ke liye rabta karein.",
+  ur:"ہم پیر سے ہفتہ، صبح ۹ سے شام ۷ بجے تک دستیاب ہیں۔ بیچ کے درست اوقات کے لیے رابطہ کریں۔"},
+ {k:["contact","phone","number","email","mail","call","whatsapp","rabta","raabta","رابطہ","فون","نمبر","ای میل"],
+  en:"Email: mairamano269@gmail.com. Phone: 0325-1013166. Mon–Sat, 9am–7pm.",
+  ro:"Email: mairamano269@gmail.com. Phone: 0325-1013166. Mon–Sat, subah 9 se shaam 7 baje.",
+  ur:"ای میل: mairamano269@gmail.com۔ فون: 0325-1013166۔ پیر تا ہفتہ، صبح ۹ تا شام ۷۔"},
+ {k:["location","address","lahore","located","where are you","kahan ho","kidr ho","پتہ","لاہور","شہر"],
+  en:"We are based in Lahore, Pakistan, and learning is online, so you can join from anywhere.",
+  ro:"Hum Lahore, Pakistan mein hain, aur parhai online hoti hai, is liye aap kahin se bhi shamil ho sakte hain.",
+  ur:"ہم لاہور، پاکستان میں ہیں، اور تعلیم آن لائن ہے، اس لیے آپ کہیں سے بھی شامل ہو سکتے ہیں۔"},
+ {k:["admission","enroll","enrol","enrolment","join","register","registration","apply","dakhla","داخلہ","شامل","رجسٹریشن"],
+  en:"To join, send us a message from the Contact section, or email or call us and we will guide you.",
+  ro:"Shamil hone ke liye Contact section se message bhejein, ya email/call karein, hum aap ki rehnumai karenge.",
+  ur:"شامل ہونے کے لیے رابطہ سیکشن سے پیغام بھیجیں، یا ای میل یا کال کریں، ہم آپ کی رہنمائی کریں گے۔"},
+ {k:["medium","language","languages","zaban","زبان","زبانیں"],
+  en:"Lessons and help are available in both Urdu and English.",
+  ro:"Lessons aur madad Urdu aur English dono mein available hain.",
+  ur:"اسباق اور مدد اردو اور انگریزی دونوں میں دستیاب ہیں۔"},
+ {w:1,k:["thanks","thank","thankyou","shukria","shukriya","jazakallah","شکریہ","جزاک"],
+  en:"You're welcome! Ask anything else you like.",
+  ro:"Aap ka shukriya! Koi aur sawal ho to poochhiye.",
+  ur:"آپ کا شکریہ! کوئی اور سوال ہو تو پوچھیں۔"}
+];
+var FALLBACK={
+  en:"I can answer questions about our courses, fees, timings, location and how to join. For anything else, please contact us: mairamano269@gmail.com or 0325-1013166.",
+  ro:"Is sawal ka jawab mere paas nahi. Courses, fees, timings, location ya admission ke baare mein poochh sakte hain, ya rabta karein: mairamano269@gmail.com / 0325-1013166.",
+  ur:"اس سوال کا جواب میرے پاس نہیں۔ کورسز، فیس، اوقات، مقام یا داخلے کے بارے میں پوچھ سکتے ہیں، یا رابطہ کریں: mairamano269@gmail.com / 0325-1013166۔"};
+function localReply(q){
+  var s=" "+q.toLowerCase().replace(/[^a-z0-9؀-ۿ]+/g," ")+" ";
+  var best=null,bs=0;
+  FAQ.forEach(function(f){
+    var sc=0;
+    f.k.forEach(function(k){
+      if(/^[a-z0-9 ]+$/.test(k)){if(s.indexOf(" "+k+" ")>-1)sc++}
+      else if(s.indexOf(k)>-1)sc++;
+    });
+    if(f.w&&sc)sc=sc*0.5;
+    if(sc>bs){bs=sc;best=f}
+  });
+  var ur=/[؀-ۿ]/.test(q);
+  var ro=!ur&&/\b(kya|kia|kaise|kese|kesa|kitn[a-z]*|kahan|kidr|kaun|kon|hai|hain|mje|mujhe|chahiye|chye|chahye|aap|apka|aapka|batao|batayein|bataiye|btao|seekh[a-z]*|sikh[a-z]*|karna|krna|nahi|mein|hota|hoti|hoga|hum)\b/.test(q.toLowerCase());
+  var L=ur?"ur":ro?"ro":(lang==="ur"?"ur":"en");
+  return (best||FALLBACK)[L];
+}
+</script>
+<script>
+var T={
+en:{brand:"Mastermind Learning",nav_courses:"Courses",nav_why:"Why us",nav_contact:"Contact",tag:"Online learning for everyone",h1:"Learn at your own pace, from anywhere.",hero_p:"Friendly teachers, clear lessons and an AI study helper that answers your questions any time, in English or Urdu.",cta1:"Explore courses",cta2:"Ask the study helper",s1:"Subjects",s2:"Doubt sessions",s3:"AI helper",s4:"Languages",
+c_title:"Our courses",c_sub:"Four practical courses to build skills for today.",c1:"Basic English",c1d:"Alphabet, vocabulary, simple grammar and everyday speaking.",c2:"Computer Basics",c2d:"Typing, MS Office, internet and staying safe online.",c3:"Programming",c3d:"Learn to code step by step, starting with Python and web basics.",c4:"AI Chat Helper",c4d:"Learn to use AI chatbots smartly for study, writing and projects.",l1:"Beginners",l2:"Beginner to intermediate",
+w_title:"Why learn with us",w_sub:"Simple, supportive and flexible.",w1:"Friendly teachers",w1d:"Small groups and patient explanations.",w2:"Learn in two languages",w2d:"Lessons and help in both Urdu and English.",w3:"AI study helper",w3d:"Stuck at night? Ask the chatbot and get a clear explanation.",w4:"Flexible timings",w4d:"Morning, evening and weekend batches.",
+k_title:"Get in touch",k_sub:"Questions about a course? We'd love to hear from you.",k_info:"Contact info",k_addr:"Lahore, Pakistan",k_hours:"Mon–Sat, 9am – 7pm",k_form:"Send a message",ph_name:"Your name",ph_mail:"Your email",ph_msg:"How can we help?",k_send:"Send",demo:"Lahore, Pakistan",
+bot_name:"Study Helper",ph_chat:"Type your question…",send:"Send",
+hello:"Hi! I'm the Mastermind Learning study helper. Ask me about our courses, or any school topic you're stuck on.",
+chips:["What courses do you offer?","How do I start learning Python?","How do I contact you?"],
+thanks:"Thanks! This demo form doesn't send anything yet. It needs a real backend.",
+offline:"The AI helper isn't available right now. Our courses: Basic English, Computer Basics, Programming and AI Chat Helper. See the Contact section to reach us.",
+err:"Sorry, something went wrong. Please try again."},
+ur:{brand:"ماسٹر مائنڈ لرننگ",nav_courses:"کورسز",nav_why:"ہم کیوں",nav_contact:"رابطہ",tag:"سب کے لیے آن لائن تعلیم",h1:"اپنی رفتار سے سیکھیں، کہیں سے بھی۔",hero_p:"مہربان اساتذہ، آسان اسباق اور ایک اے آئی اسٹڈی ہیلپر جو کسی بھی وقت اردو یا انگریزی میں آپ کے سوالوں کے جواب دے۔",cta1:"کورسز دیکھیں",cta2:"اسٹڈی ہیلپر سے پوچھیں",s1:"مضامین",s2:"سوال و جواب سیشن",s3:"اے آئی ہیلپر",s4:"زبانیں",
+c_title:"ہمارے کورسز",c_sub:"آج کی مہارتیں سکھانے والے چار عملی کورسز۔",c1:"بنیادی انگریزی",c1d:"حروفِ تہجی، الفاظ، آسان گرامر اور روزمرہ بول چال۔",c2:"کمپیوٹر کی بنیادی باتیں",c2d:"ٹائپنگ، ایم ایس آفس، انٹرنیٹ اور آن لائن حفاظت۔",c3:"پروگرامنگ",c3d:"پائتھن اور ویب کی بنیاد سے قدم بہ قدم کوڈنگ سیکھیں۔",c4:"اے آئی چیٹ ہیلپر",c4d:"پڑھائی، تحریر اور پراجیکٹس کے لیے اے آئی چیٹ بوٹس کو سمجھداری سے استعمال کرنا سیکھیں۔",l1:"ابتدائی",l2:"ابتدائی سے درمیانی",
+w_title:"ہمارے ساتھ کیوں سیکھیں",w_sub:"آسان، مددگار اور لچکدار۔",w1:"مہربان اساتذہ",w1d:"چھوٹے گروپ اور صبر سے سمجھانا۔",w2:"دو زبانوں میں تعلیم",w2d:"اردو اور انگریزی دونوں میں اسباق اور مدد۔",w3:"اے آئی اسٹڈی ہیلپر",w3d:"رات کو کہیں اٹک گئے؟ چیٹ بوٹ سے پوچھیں اور واضح جواب پائیں۔",w4:"لچکدار اوقات",w4d:"صبح، شام اور ہفتہ وار بیچز۔",
+k_title:"ہم سے رابطہ کریں",k_sub:"کسی کورس کے بارے میں سوال ہے؟ ہمیں آپ کے پیغام کا انتظار رہے گا۔",k_info:"رابطے کی معلومات",k_addr:"لاہور، پاکستان",k_hours:"پیر تا ہفتہ، صبح ۹ تا شام ۷",k_form:"پیغام بھیجیں",ph_name:"آپ کا نام",ph_mail:"آپ کا ای میل",ph_msg:"ہم آپ کی کیا مدد کر سکتے ہیں؟",k_send:"بھیجیں",demo:"لاہور، پاکستان",
+bot_name:"اسٹڈی ہیلپر",ph_chat:"اپنا سوال لکھیں…",send:"بھیجیں",
+hello:"السلام علیکم! میں ماسٹر مائنڈ لرننگ کا اسٹڈی ہیلپر ہوں۔ ہمارے کورسز کے بارے میں یا پڑھائی کے کسی بھی موضوع پر پوچھیں۔",
+chips:["آپ کون سے کورسز پڑھاتے ہیں؟","پائتھن سیکھنا کہاں سے شروع کروں؟","آپ سے رابطہ کیسے کروں؟"],
+thanks:"شکریہ! یہ نمونہ فارم ابھی کچھ نہیں بھیجتا، اس کے لیے اصل بیک اینڈ چاہیے۔",
+offline:"اے آئی ہیلپر ابھی دستیاب نہیں۔ ہمارے کورسز: بنیادی انگریزی، کمپیوٹر، پروگرامنگ اور اے آئی چیٹ ہیلپر۔ رابطے کے لیے رابطہ سیکشن دیکھیں۔",
+err:"معذرت، کچھ گڑبڑ ہو گئی۔ دوبارہ کوشش کریں۔"}};
+var lang="en";
+try{var sv=localStorage.getItem("lang");if(sv==="ur")lang="ur"}catch(e){}
+var $=function(i){return document.getElementById(i)};
+function applyLang(){
+  var d=T[lang];
+  document.documentElement.lang=lang;document.documentElement.dir=lang==="ur"?"rtl":"ltr";
+  document.body.setAttribute("dir",document.documentElement.dir);
+  document.querySelectorAll("[data-i18n]").forEach(function(el){var v=d[el.dataset.i18n];if(v)el.textContent=v});
+  document.querySelectorAll("[data-i18n-ph]").forEach(function(el){el.placeholder=d[el.dataset.i18nPh]});
+  $("langBtn").textContent=lang==="ur"?"English":"اردو";
+  document.title=d.brand;
+  renderChips();
+  if(!hist.length){$("msgs").innerHTML="";add("bot",d.hello)}
+}
+$("langBtn").onclick=function(){lang=lang==="en"?"ur":"en";try{localStorage.setItem("lang",lang)}catch(e){}applyLang()};
+
+/* contact form (demo only) */
+$("form").onsubmit=function(e){e.preventDefault();$("ok").textContent=T[lang].thanks;this.reset()};
+
+/* chatbot */
+var CHAT_API=""; /* optional: address of an AI backend (Cloudflare Worker). Empty = use the built-in FAQ chatbot. */
+var hist=[],busy=false,sample=null;
+function add(who,text){var m=document.createElement("div");m.className="m "+who;m.textContent=text;$("msgs").appendChild(m);$("msgs").scrollTop=1e9;return m}
+function renderChips(){var c=$("chips");c.innerHTML="";if(hist.length)return;T[lang].chips.forEach(function(q){var b=document.createElement("button");b.type="button";b.textContent=q;b.onclick=function(){ask(q)};c.appendChild(b)})}
+function toggle(open){$("chat").classList.toggle("open",open);if(open)$("ci").focus()}
+$("fab").onclick=function(){toggle(!$("chat").classList.contains("open"))};
+$("openChat").onclick=function(){toggle(true)};
+$("closeChat").onclick=function(){toggle(false)};
+
+var INFO="You are the friendly study helper on the website of Mastermind Learning, an online educational academy in Pakistan."+
+"Courses: Basic English (alphabet, vocabulary, simple grammar, speaking); Computer Basics (typing, MS Office, internet, online safety); Programming (Python and web basics, step by step); AI Chat Helper (how to use AI chatbots well for study, writing and projects). All are beginner-friendly. "+
+"Features: small groups, lessons in Urdu and English, flexible morning/evening/weekend timings, 24/7 AI helper. "+
+"Based in Lahore, Pakistan. Contact: mairamano269@gmail.com, 0325-1013166, Mon-Sat 9am-7pm. Fees, exact timings and enrolment are not decided in this demo: say the academy will confirm and ask them to use the Contact section. Never invent prices or dates. "+
+"You also help with questions on basic English, computers, programming and using AI tools, in a clear, simple, encouraging way with short examples. "+
+"IMPORTANT: reply in the same language the student writes in (Urdu script for Urdu, or Roman Urdu if they write Roman Urdu, or English). Keep answers short (under 120 words) unless asked for more. Plain text only, no markdown symbols.";
+
+function setBusy(b){busy=b;$("cs").disabled=b}
+async function ask(q){
+  if(busy||!q.trim())return;
+  $("ci").value="";$("chips").innerHTML="";
+  add("me",q);
+  var bot=add("bot","…");
+  setBusy(true);
+  try{
+    if(!sample&&window.claude&&claude.use){try{sample=await claude.use("sample")}catch(e){}}
+    var out;
+    if(sample){
+      var ctx=hist.slice(-8).map(function(h){return (h.r==="u"?"Student: ":"Helper: ")+h.t}).join("\n");
+      var prompt=INFO+"\n\nConversation so far:\n"+(ctx||"(none)")+"\n\nStudent: "+q+"\n\nReply as the Helper:";
+      var r=await sample([{role:"user",content:prompt}],{cache:false,modelTier:"quick",onText:function(o){bot.textContent=o.text;$("msgs").scrollTop=1e9}});
+      out=(r&&r.text)||T[lang].err;
+    }else if(CHAT_API){
+      var msgs=hist.slice(-8).map(function(h){return {role:h.r==="u"?"user":"assistant",content:h.t}});
+      msgs.push({role:"user",content:q});
+      try{
+        var resp=await fetch(CHAT_API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:msgs})});
+        var j=await resp.json();
+        out=(j&&j.text)||localReply(q);
+      }catch(e){out=localReply(q)}
+    }else{
+      await new Promise(function(r){setTimeout(r,350)});
+      out=localReply(q);
+    }
+    bot.textContent=out;
+    hist.push({r:"u",t:q},{r:"b",t:out});
+  }catch(e){
+    bot.textContent=(e&&e.code==="not_granted")?T[lang].offline:T[lang].err;
+  }finally{setBusy(false);$("msgs").scrollTop=1e9}
+}
+$("cf").onsubmit=function(e){e.preventDefault();ask($("ci").value)};
+applyLang();
+</script>
+</body>
+</html>
